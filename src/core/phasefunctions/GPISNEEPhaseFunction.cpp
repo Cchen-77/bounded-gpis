@@ -39,6 +39,10 @@ Vec3f GPISNEEPhaseFunction::eval(const Vec3f& wi, const Vec3f& wo, const MediumS
 
     MediumSample mSample = mediumSample;
     mSample.aniso = vec_conv<Vec3d>(frame.toGlobal(vec_conv<Eigen::Vector3d>(desired)));
+    // The NEE shadow ray traced right after eval() starts from this vertex and must be conditioned on the
+    // gradient that reflects wi into wo, as sample() does for the continuing path.
+    if (mediumSample.ctxt)
+        static_cast<GPContextPratical1D*>(mediumSample.ctxt)->gradient = mSample.aniso;
     
     return pdf * _phase->eval(wi, wo, mSample);
 }
