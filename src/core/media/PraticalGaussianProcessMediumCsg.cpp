@@ -276,10 +276,10 @@ namespace Tungsten {
                  * Solve
                  * ======================= */
                 Eigen::MatrixXd kCCLeft =
-                    _gpLeft->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpLeft->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 Eigen::MatrixXd kCCRight =
-                    _gpRight->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpRight->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 uLeft = kCCLeft.ldlt().solve(vLeft - psiLeft);
                 uRight = kCCRight.ldlt().solve(vRight - psiRight);
@@ -600,10 +600,10 @@ namespace Tungsten {
                  * Solve
                  * ======================= */
                 Eigen::MatrixXd kCCLeft =
-                    _gpLeft->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpLeft->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 Eigen::MatrixXd kCCRight =
-                    _gpRight->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpRight->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 uLeft = kCCLeft.ldlt().solve(vLeft - psiLeft);
                 uRight = kCCRight.ldlt().solve(vRight - psiRight);
@@ -1290,10 +1290,10 @@ namespace Tungsten {
                  * Solve
                  * ======================= */
                 Eigen::MatrixXd kCCLeft =
-                    _gpLeft->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpLeft->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 Eigen::MatrixXd kCCRight =
-                    _gpRight->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                    _gpRight->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
 
                 uLeft = kCCLeft.ldlt().solve(vLeft - psiLeft);
                 uRight = kCCRight.ldlt().solve(vRight - psiRight);
