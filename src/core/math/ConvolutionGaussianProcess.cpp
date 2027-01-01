@@ -244,7 +244,6 @@ double ConvolutionRealization1D::evaluate(double t, double radius, uint32 seedOf
 		for (int i = 0; i < impulsePerCell; ++i) {
 			double tImpulse = tMin + uniformSampler.next1D() * radius;
 			double weight = rand_normal_2(uniformSampler.next1D(), uniformSampler.next1D())[0] * sigma / std::sqrt(lambda);
-				rand_normal_2(uniformSampler.next1D(), uniformSampler.next1D())[0] * sigma / std::sqrt(lambda);
 			if (std::abs(tImpulse - t) < radius) {
 				psi += weight * (*h)(ray, t, tImpulse, params);
 			}
