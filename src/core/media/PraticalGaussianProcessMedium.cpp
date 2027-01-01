@@ -412,7 +412,7 @@ namespace Tungsten {
 
                 psi(0) = gp->mean_prior(points.data(), derivs.data(), nullptr, {}, 1)(0) + real.evaluate(0); psi(1) = std::sqrt(covDerivative2) * sample[0] + dmeanLocal.x();
                 psi(2) = std::sqrt(covDerivative2) * sample[1] + dmeanLocal.y(); psi(3) = real.evaluateGradient(0) + dmeanLocal.z();
-                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
                 u = kCC.ldlt().solve(v - psi);
                 break;
             }
@@ -453,7 +453,7 @@ namespace Tungsten {
                     TangentFrameD<Eigen::Matrix3d, Eigen::Vector3d> frame(vec_conv<Eigen::Vector3d>(Mr.normalized()));
                     Vec3d tangent = vec_conv<Vec3d>(frame.tangent);
                     Vec3d bitangent = vec_conv<Vec3d>(frame.bitangent);
-                    double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nullptr, rd, 1, nPoints) * u)(0);
+                    double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nPoints == 4 ? ddirs.data() : nullptr, rd, 1, nPoints) * u)(0);
 
                     if (_enableNEE) {
                         newCtxt->gradZ = gradZ;
@@ -572,7 +572,7 @@ namespace Tungsten {
 
                 psi(0) = gp->mean_prior(points.data(), derivs.data(), nullptr, {}, 1)(0) + real.evaluate(0); psi(1) = std::sqrt(covDerivative2) * sample[0] + dmeanLocal.x();
                 psi(2) = std::sqrt(covDerivative2) * sample[1] + dmeanLocal.y(); psi(3) = real.evaluateGradient(0) + dmeanLocal.z();
-                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
                 u = kCC.ldlt().solve(v - psi);
                 break;
             }
@@ -625,7 +625,7 @@ namespace Tungsten {
                         TangentFrameD<Eigen::Matrix3d, Eigen::Vector3d> frame(vec_conv<Eigen::Vector3d>(Mr.normalized()));
                         Vec3d tangent = vec_conv<Vec3d>(frame.tangent);
                         Vec3d bitangent = vec_conv<Vec3d>(frame.bitangent);
-                        double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nullptr, rd, 1, nPoints) * u)(0);
+                        double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nPoints == 4 ? ddirs.data() : nullptr, rd, 1, nPoints) * u)(0);
 
                         if (_enableNEE) {
                             newCtxt->gradZ = gradZ;
@@ -771,7 +771,7 @@ namespace Tungsten {
 
                 psi(0) = gp->mean_prior(points.data(), derivs.data(), nullptr, {}, 1)(0) + real.evaluate(0); psi(1) = std::sqrt(covDerivative2) * sample[0] + dmeanLocal.x();
                 psi(2) = std::sqrt(covDerivative2) * sample[1] + dmeanLocal.y(); psi(3) = real.evaluateGradient(0) + dmeanLocal.z();
-                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), nullptr, rd, nPoints);
+                Eigen::MatrixXd kCC = gp->cov_sym(points.data(), derivs.data(), ddirs.data(), rd, nPoints);
                 u = kCC.ldlt().solve(v - psi);
                 break;
             }
@@ -852,7 +852,7 @@ namespace Tungsten {
                             TangentFrameD<Eigen::Matrix3d, Eigen::Vector3d> frame(vec_conv<Eigen::Vector3d>(Mr.normalized()));
                             Vec3d tangent = vec_conv<Vec3d>(frame.tangent);
                             Vec3d bitangent = vec_conv<Vec3d>(frame.bitangent);
-                            double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nullptr, rd, 1, nPoints) * u)(0);
+                            double gradZ = real.evaluateGradient(t) + (gp->cov(&intersection, points.data(), &derivFirst, derivs.data(), nullptr, nPoints == 4 ? ddirs.data() : nullptr, rd, 1, nPoints) * u)(0);
 
                             if (_enableNEE) {
                                 newCtxt->gradZ = gradZ;
